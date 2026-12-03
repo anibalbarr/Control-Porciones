@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Control Diario de Porciones</title>
+  <link rel="stylesheet" href="/styles/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>Porciones del Día</h1>
+      <p id="fecha-hoy" class="subtitulo"></p>
+    </div>
+    <button id="btn-reset" class="btn-secundario" type="button" title="Reiniciar porciones">
+      Reiniciar
+    </button>
+  </header>
+
+  <main class="contenedor">
+    <section class="resumen-macros" aria-label="Resumen nutricional planificado">
+      <div class="macro-item">
+        <strong>1.685</strong>
+        <span>kcal (obj. 1700)</span>
+      </div>
+      <div class="macro-item">
+        <strong>114g</strong>
+        <span>Proteínas</span>
+      </div>
+      <div class="macro-item">
+        <strong>190g</strong>
+        <span>CHO</span>
+      </div>
+      <div class="macro-item">
+        <strong>52g</strong>
+        <span>Grasas</span>
+      </div>
+    </section>
+
+    <section class="card agua-section" aria-label="Hidratación y recordatorio de agua">
+      <div class="agua-cabecera">
+        <div>
+          <h2>Agua del día</h2>
+          <p id="agua-estado" class="agua-estado"></p>
+        </div>
+        <div class="agua-controles">
+          <button id="btn-agua-menos" class="btn-agua-paso" type="button" aria-label="Restar vaso de agua">-</button>
+          <button id="btn-agua-mas" class="btn-agua-vaso" type="button">+ 1 vaso (250 ml)</button>
+        </div>
+      </div>
+      <div class="barra-agua-bg">
+        <div id="barra-agua-fill" class="barra-agua-fill"></div>
+      </div>
+      <div class="recordatorio-agua">
+        <label class="check-recordatorio">
+          <input id="check-recordatorio-agua" type="checkbox" />
+          <span>Recordar tomar agua mientras la web está abierta cada</span>
+        </label>
+        <select id="select-intervalo-agua" class="select-intervalo" aria-label="Intervalo de recordatorio de agua">
+          <option value="30">30 min</option>
+          <option value="45">45 min</option>
+          <option value="60" selected>60 min</option>
+          <option value="90">90 min</option>
+        </select>
+      </div>
+      <div id="aviso-agua" class="aviso-agua oculto" role="status">
+        <span>💧 ¡Hora de tomar un vaso de agua!</span>
+        <button id="btn-ok-agua" class="btn-ok-agua" type="button">Listo, tomé agua</button>
+      </div>
+    </section>
+
+    <section id="lista-porciones" class="lista-porciones" aria-label="Checklist de porciones">
+      <!-- Renderizado desde app.js -->
+    </section>
+
+    <section class="card minuta-section" aria-label="Opciones de comida según minuta y snacks">
+      <div class="minuta-cabecera">
+        <h2>Opciones de comida y snacks</h2>
+        <span id="minuta-horario" class="minuta-horario"></span>
+      </div>
+      <div id="minuta-tabs" class="minuta-tabs" role="tablist"></div>
+      <div id="minuta-opciones" class="minuta-opciones"></div>
+    </section>
+
+    <section class="card notas-clave">
+      <h2>Notas de la pauta</h2>
+      <ul>
+        <li><strong>Grasas añadidas y aceites:</strong> restricción total en preparaciones y ensaladas; máximo 1 porción de ARL al día (no mezclar palta, frutos secos, mantequillas de frutos secos ni aceitunas en el mismo día).</li>
+        <li><strong>Azúcares:</strong> restricción total; usar isotónicas y barras sin azúcar.</li>
+        <li><strong>Horarios y entrenos:</strong> desayuno 07:00–08:00, almuerzo 13:00–14:00, cena 20:30–21:00; reponer electrolitos con sodio post-entreno.</li>
+        <li><strong>Suplementación:</strong> Neurobionta inyectable (1 ampolla por 1 mes) y Citrato de calcio (1 mg al día en ayunas).</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Reporte por WhatsApp</h2>
+      <label for="numero-wa" class="label-campo">Número destino (opcional, con código país, ej. 569...)</label>
+      <input id="numero-wa" type="tel" class="input-texto" placeholder="Ej: 56945179910" />
+      <label for="nota-dia" class="label-campo">Comentario del día (opcional)</label>
+      <input id="nota-dia" type="text" class="input-texto" placeholder="Ej: Día de fútbol, buena hidratación..." />
+      <button id="btn-whatsapp" class="btn-primario" type="button">
+        Enviar reporte por WhatsApp
+      </button>
+    </section>
+  </main>
+
+  <div id="modal-guia" class="modal oculto" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="modal-contenido">
+      <div class="modal-cabecera">
+        <h2 id="modal-titulo">Equivalencias</h2>
+        <button id="btn-cerrar-modal" class="btn-cerrar" type="button" aria-label="Cerrar">✕</button>
+      </div>
+      <div id="modal-cuerpo" class="modal-cuerpo"></div>
+    </div>
+  </div>
+
+  <script src="/styles/java.js"></script>
+</body>
+</html>
